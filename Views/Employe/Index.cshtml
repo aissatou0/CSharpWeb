@@ -1,0 +1,175 @@
+
+@{
+    ViewData["Title"] = "Employe Page";
+}
+<style>
+        .badge-epargne {
+            background-color: #0dcaf0;
+            color: white;
+            font-size: 0.8rem;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        .badge-cheque {
+            background-color: #6c757d;
+            color: white;
+            font-size: 0.8rem;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        .badge-actif {
+            background-color: #28a745;
+            padding: 5px 12px;
+            color: white;
+            border-radius: 6px;
+            font-size: 0.8rem;
+        }
+
+        .badge-bloque {
+            background-color: #ffc107;
+            padding: 5px 12px;
+            color: black;
+            border-radius: 6px;
+            font-size: 0.8rem;
+        }
+
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .btn-view { background-color: #0d6efd; }
+        .btn-edit { background-color: #ffc107; }
+        .btn-delete { background-color: #dc3545; }
+    </style>
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Liste des comptes</h2>
+        <a href="#" class="btn btn-primary">+ Nouveau compte</a>
+    </div>
+
+    <!-- Filtres et recherche -->
+    <div class="row mb-4 g-2">
+        <div class="col-md-6">
+    <div class="input-group">
+        <span class="input-group-text bg-white">
+            <i class="bi bi-search"></i>
+        </span>
+        <input type="text" class="form-control" placeholder="Rechercher un compte...">
+    </div>
+</div>
+
+
+        <div class="col-md-3">
+            <select class="form-select">
+                <option>Type de compte</option>
+                <option>Épargne</option>
+                <option>Chèque</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <select class="form-select">
+                <option>Trier par</option>
+                <option>Nom</option>
+                <option>Date</option>
+                <option>Solde</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Tableau -->
+    <div class="table-responsive bg-white p-3 rounded shadow-sm">
+        <table class="table align-middle">
+            <thead>
+            <tr>
+                <th>N° Compte</th>
+                <th>Titulaire</th>
+                <th>Type</th>
+                <th>Solde</th>
+                <th>Date de création</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr>
+                <td>C00123456</td>
+                <td>Amadou Diallo</td>
+                <td><span class="badge-epargne">Épargne</span></td>
+                <td>1 250 000 FCFA</td>
+                <td>15/03/2023</td>
+                <td><span class="badge-bloque">Bloqué (30j)</span></td>
+                <td class="d-flex gap-2">
+                    <a href="#" class="action-btn btn-view"><i class="bi bi-eye"></i></a>
+                    <a href="#" class="action-btn btn-edit"><i class="bi bi-pencil"></i></a>
+                    <a href="#" class="action-btn btn-delete"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>C00123457</td>
+                <td>Fatou Ndiaye</td>
+                <td><span class="badge-cheque">Chèque</span></td>
+                <td>3 750 000 FCFA</td>
+                <td>02/01/2023</td>
+                <td><span class="badge-actif">Actif</span></td>
+                <td class="d-flex gap-2">
+                    <a href="#" class="action-btn btn-view"><i class="bi bi-eye"></i></a>
+                    <a href="#" class="action-btn btn-edit"><i class="bi bi-pencil"></i></a>
+                    <a href="#" class="action-btn btn-delete"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>C00123458</td>
+                <td>Moussa Sow</td>
+                <td><span class="badge-epargne">Épargne</span></td>
+                <td>850 000 FCFA</td>
+                <td>10/04/2023</td>
+                <td><span class="badge-actif">Actif</span></td>
+                <td class="d-flex gap-2">
+                    <a href="#" class="action-btn btn-view"><i class="bi bi-eye"></i></a>
+                    <a href="#" class="action-btn btn-edit"><i class="bi bi-pencil"></i></a>
+                    <a href="#" class="action-btn btn-delete"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>C00123459</td>
+                <td>Aissatou Diop</td>
+                <td><span class="badge-cheque">Chèque</span></td>
+                <td>100 000 FCFA</td>
+                <td>22/02/2023</td>
+                <td><span class="badge-actif">Actif</span></td>
+                <td class="d-flex gap-2">
+                    <a href="#" class="action-btn btn-view"><i class="bi bi-eye"></i></a>
+                    <a href="#" class="action-btn btn-edit"><i class="bi bi-pencil"></i></a>
+                    <a href="#" class="action-btn btn-delete"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+            <li class="page-item"><a class="page-link" href="#">Précédent</a></li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">Suivant</a></li>
+        </ul>
+    </nav>
+
+</div>

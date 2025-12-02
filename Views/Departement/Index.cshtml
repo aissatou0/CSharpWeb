@@ -1,0 +1,105 @@
+@{
+    ViewData["Title"] = "Departement Page";
+}
+@model IEnumerable<Models.Departement>
+<style>
+    .badge-actif {
+        background-color: #28a745;
+        padding: 5px 12px;
+        color: white;
+        border-radius: 6px;
+        font-size: 0.8rem;
+    }
+
+    .action-btn-employes {
+        background-color: #0dcaf0;
+        border-radius: 6px;
+        padding: 6px 14px;
+        color: #000;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        border: none;
+        text-decoration: none;
+    }
+
+    .action-btn-employes i {
+        margin-right: 4px;
+    }
+</style>
+
+<div class="container mt-5">
+
+    <!-- Titre -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Liste des Departements</h2>
+    </div>
+
+    <!-- Barre de recherche + bouton Créer -->
+    <div class="row mb-4 g-2 align-items-center">
+        <div class="col-md-8 col-lg-9">
+            <input type="text" class="form-control" placeholder="Ajouter un departement" />
+        </div>
+
+        <div class="col-md-4 col-lg-3 text-md-start text-lg-start">
+            <a href="#" class="btn btn-outline-primary w-100">
+                <i class="bi bi-plus-lg me-1"></i> Ajouter
+            </a>
+        </div>
+    </div>
+
+    <!-- Tableau -->
+    <div class="table-responsive bg-white p-3 rounded shadow-sm">
+        <table class="table align-middle">
+            <thead>
+            
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Nombre Employés</th>
+                    <th>Date de création</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            @foreach(var departement in Model)
+            {
+               <tr>
+                    <td>@departement.Id</td>
+                    <td>@departement.Name</td>
+                    <td>0</td>
+                    <td>@departement.DateCreation.ToString("dd/MM/yyyy")</td>
+                    @if(departement.IsActive)
+                    {
+                    <td><span class="badge-actif">Actif</span></td>
+                    }
+                    else
+                    {
+                    <td><span class="badge badge-secondary">Inactif</span></td>
+                    }
+                    <td>
+                        <a asp-controller="Employe" asp-action="Index" class="action-btn-employes">
+                            <i class="bi bi-eye"></i> Employés
+                        </a>
+                    </td>
+                </tr> 
+            }
+                
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+            <li class="page-item"><a class="page-link" href="#">Précédent</a></li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">Suivant</a></li>
+        </ul>
+    </nav>
+
+</div>
